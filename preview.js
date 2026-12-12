@@ -8,6 +8,7 @@ document.querySelector("#reset").addEventListener("click", () => {
 
 function makeRenderer(font, output, status) {
   const height = font.font_height();
+  const letterSpacing = 1;
   const missingGlyph = font.glyph("〓".codePointAt(0));
   const bitmaps = new Map();
 
@@ -42,10 +43,8 @@ function makeRenderer(font, output, status) {
         canvas.width = Math.max(1, width);
         canvas.height = height + height / 2;
         const ctx = canvas.getContext("2d");
-        let x = 0;
-        for (const image of images) {
+        for (const { image, x } of images) {
           ctx.drawImage(image, x, 0);
-          x += image.width;
         }
         lines.append(canvas);
         images = [];
@@ -58,9 +57,10 @@ function makeRenderer(font, output, status) {
         else id = font.glyph(chars[i]);
         if (!id) missing = true;
         const image = bitmap(id || missingGlyph);
-        if (width && width + image.width > available) finishLine();
-        images.push(image);
-        width += image.width;
+        if (width && width + letterSpacing + image.width > available) finishLine();
+        const x = width ? width + letterSpacing : 0;
+        images.push({ image, x });
+        width = x + image.width;
       }
       finishLine();
     }

@@ -46,6 +46,7 @@
     canvas { display: block; image-rendering: pixelated; }
     .status { color: #48544b; font-size: .875rem; margin: .75rem 0 0; }
     .status:empty { display: none; }
+    .spacing-note { font-size: .875rem; color: #47524c; }
     @media (max-width: 58rem) { .previews { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -78,6 +79,7 @@
         <p class="status" role="status"></p>
       </section>
     </div>
+    <p class="spacing-note">jiskan は字間を詰めると隣の文字と線がつながって見えることがあるため、見本では字間を1ピクセル空けています。</p>
   </main>
   <script type="module" src="./preview.js"></script>
 </body>
