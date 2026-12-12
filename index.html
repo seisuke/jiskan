@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jiskan 試し書き</title>
+  <style>
+    :root {
+      color: #202524;
+      background: #f6f7f5;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    header, .field-heading, .credit {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+    }
+    header { padding-bottom: 1.25rem; border-bottom: 2px solid #202524; }
+    h1 { display: flex; align-items: baseline; gap: .75rem; margin: 0; font-size: 1.125rem; }
+    .name { font: bold clamp(2.5rem, 6vw, 4.5rem)/1 "IBM Plex Mono", monospace; letter-spacing: -.07em; }
+    a { color: #245e4d; text-underline-offset: .2em; }
+    .field-heading { margin: 2.25rem 0 .5rem; }
+    label, h2 { font-size: 1.125rem; font-weight: 700; }
+    button {
+      color: inherit; background: transparent; border: 1px solid #949d98;
+      border-radius: .25rem; padding: .2rem .7rem; font: inherit; font-size: .875rem; cursor: pointer;
+    }
+    button:hover { background: #e6ede8; }
+    textarea {
+      display: block; width: 100%; min-height: 6.5rem; resize: vertical;
+      border: 1px solid #77857c; border-radius: .25rem; padding: .8rem 1rem;
+      color: inherit; background: white; font: inherit; line-height: 1.7;
+    }
+    :focus-visible { outline: 2px solid #236a50; outline-offset: 2px; }
+    .credit { justify-content: flex-start; font-size: .875rem; color: #47524c; margin-top: .65rem; }
+    .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.25rem; }
+    .preview { padding: 1.25rem; background: white; border-top: 2px solid #53665b; min-width: 0; }
+    h2 { margin: 0 0 1.25rem; }
+    .pixels { min-height: 5rem; }
+    canvas { display: block; image-rendering: pixelated; }
+    .status { color: #48544b; font-size: .875rem; margin: .75rem 0 0; }
+    .status:empty { display: none; }
+    @media (max-width: 58rem) { .previews { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="name">jiskan</span> 試し書き</h1>
+      <a href="https://github.com/seisuke/jiskan">GitHub</a>
+    </header>
+    <div class="field-heading">
+      <label for="text">表示する文章</label>
+      <button id="reset" type="button">例文に戻す</button>
+    </div>
+    <textarea id="text" rows="3" spellcheck="false">我為異物蓬茅下　君已乗軺気勢豪
+此夕渓山対明月　不成長嘯但成嘷</textarea>
+    <div class="credit">
+      <span>例文　中島敦『<a href="https://www.aozora.gr.jp/cards/000119/files/624_14544.html">山月記</a>』より、李徴の詩</span>
+      <span>「嘷」は<a href="https://kanji.jitenon.jp/cat/jisdai4">JIS 第4水準の漢字</a>です。</span>
+    </div>
+    <noscript>試し書きには JavaScript が必要です。</noscript>
+    <div class="previews">
+      <section class="preview" data-size="16">
+        <h2>16ドット</h2>
+        <div class="pixels" aria-hidden="true"></div>
+        <p class="status" role="status"></p>
+      </section>
+      <section class="preview" data-size="24">
+        <h2>24ドット</h2>
+        <div class="pixels" aria-hidden="true"></div>
+        <p class="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>
