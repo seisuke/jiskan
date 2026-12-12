@@ -14,7 +14,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 4rem); }
-    header, .field-heading, .credit {
+    header, .field-heading {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -38,7 +38,7 @@
       color: inherit; background: white; font: inherit; line-height: 1.7;
     }
     :focus-visible { outline: 2px solid #236a50; outline-offset: 2px; }
-    .credit { justify-content: flex-start; font-size: .875rem; color: #47524c; margin-top: .65rem; }
+    .credit { font-size: .875rem; color: #47524c; margin: .65rem 0 0; }
     .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.25rem; }
     .preview { padding: 1.25rem; background: white; border-top: 2px solid #53665b; min-width: 0; }
     h2 { margin: 0 0 1.25rem; }
@@ -60,12 +60,16 @@
       <label for="text">表示する文章</label>
       <button id="reset" type="button">例文に戻す</button>
     </div>
-    <textarea id="text" rows="3" spellcheck="false">我為異物蓬茅下　君已乗軺気勢豪
-此夕渓山対明月　不成長嘯但成嘷</textarea>
-    <div class="credit">
-      <span>例文　中島敦『<a href="https://www.aozora.gr.jp/cards/000119/files/624_14544.html">山月記</a>』より、李徴の詩</span>
-      <span>「嘷」は<a href="https://kanji.jitenon.jp/cat/jisdai4">JIS 第4水準の漢字</a>です。</span>
-    </div>
+    <textarea id="text" rows="7" spellcheck="false">そうだ。お笑い草ついでに、今の懐を即席の詩に述べて見ようか。この虎の中に、まだ、曾ての李徴が生きているしるしに。
+　袁傪は又下吏に命じてこれを書きとらせた。その詩に言う。
+
+偶因狂疾成殊類　災患相仍不可逃
+今日爪牙誰敢敵　当時声跡共相高
+我為異物蓬茅下　君已乗軺気勢豪
+此夕渓山対明月　不成長嘯但成嘷
+
+　時に、残月、光冷やかに、白露は地に滋く、樹間を渡る冷風は既に暁の近きを告げていた。人々は最早、事の奇異を忘れ、粛然として、この詩人の薄倖を嘆じた。李徴の声は再び続ける。</textarea>
+    <p class="credit">例文　中島敦『<a href="https://www.aozora.gr.jp/cards/000119/files/624_14544.html">山月記</a>』（青空文庫）</p>
     <noscript>試し書きには JavaScript が必要です。</noscript>
     <div class="previews">
       <section class="preview" data-size="16">
