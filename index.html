@@ -14,7 +14,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 4rem); }
-    header, .field-heading {
+    header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -25,9 +25,8 @@
     h1 { display: flex; align-items: baseline; gap: .75rem; margin: 0; font-size: 1.125rem; }
     .name { font: bold clamp(2.5rem, 6vw, 4.5rem)/1 "IBM Plex Mono", monospace; letter-spacing: -.07em; }
     a { color: #245e4d; text-underline-offset: .2em; }
-    .field-heading { margin: 2.25rem 0 .5rem; }
-    label, h2 { font-size: 1.125rem; font-weight: 700; }
     button {
+      display: block; margin: 2.25rem 0 .5rem auto;
       color: inherit; background: transparent; border: 1px solid #949d98;
       border-radius: .25rem; padding: .2rem .7rem; font: inherit; font-size: .875rem; cursor: pointer;
     }
@@ -41,7 +40,7 @@
     .credit { font-size: .875rem; color: #47524c; margin: .65rem 0 0; }
     .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.25rem; }
     .preview { padding: 1.25rem; background: white; border-top: 2px solid #53665b; min-width: 0; }
-    h2 { margin: 0 0 1.25rem; }
+    h2 { margin: 0 0 1.25rem; font-size: 1.125rem; }
     .pixels { min-height: 5rem; }
     canvas { display: block; image-rendering: pixelated; }
     .status { color: #48544b; font-size: .875rem; margin: .75rem 0 0; }
@@ -56,11 +55,8 @@
       <h1><span class="name">jiskan</span> 試し書き</h1>
       <a href="https://github.com/seisuke/jiskan">GitHub</a>
     </header>
-    <div class="field-heading">
-      <label for="text">表示する文章</label>
-      <button id="reset" type="button">例文に戻す</button>
-    </div>
-    <textarea id="text" rows="7" spellcheck="false">そうだ。お笑い草ついでに、今の懐を即席の詩に述べて見ようか。この虎の中に、まだ、曾ての李徴が生きているしるしに。
+    <button id="reset" type="button">例文に戻す</button>
+    <textarea id="text" aria-label="試し書き" rows="7" spellcheck="false">そうだ。お笑い草ついでに、今の懐を即席の詩に述べて見ようか。この虎の中に、まだ、曾ての李徴が生きているしるしに。
 　袁傪は又下吏に命じてこれを書きとらせた。その詩に言う。
 
 偶因狂疾成殊類　災患相仍不可逃
